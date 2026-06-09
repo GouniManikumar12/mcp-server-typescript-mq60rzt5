@@ -365,13 +365,23 @@ app.post("/mcp", async (req: Request, res: Response) => {
   }
 });
 
-// GET and DELETE on /mcp are part of the Streamable HTTP spec but
-// only apply to stateful servers. Reject explicitly for clarity.
+// Browsers open /mcp with GET — return a helpful descriptor instead of a bare 405.
 app.get("/mcp", (_req: Request, res: Response) => {
-  res.status(405).json({
-    jsonrpc: "2.0",
-    error: { code: -32000, message: "Method not allowed." },
-    id: null,
+  res.status(200).json({
+    service: "walmart-brand-agent-mcp",
+    public: MCP_PUBLIC,
+    auth_required: !MCP_PUBLIC,
+    message:
+      "MCP Streamable HTTP endpoint. Clients must POST JSON-RPC messages (initialize, tools/list, tools/call).",
+    health: "/health",
+    tools: [
+      "search_products",
+      "get_product_details",
+      "get_store_hours",
+      "get_return_policy",
+      "get_walmart_plus_info",
+      "check_order_status",
+    ],
   });
 });
 
