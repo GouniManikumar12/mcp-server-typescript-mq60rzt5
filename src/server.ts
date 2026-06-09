@@ -2,10 +2,13 @@ import { app } from "./app.js";
 
 const PORT = parseInt(process.env.PORT || "10000", 10);
 
-if (!process.env.MCP_API_TOKEN) {
-  console.warn(
-    "WARNING: MCP_API_TOKEN is not set. The server is running without authentication.",
-  );
+const requireAuth =
+  process.env.MCP_REQUIRE_AUTH === "true" && Boolean(process.env.MCP_API_TOKEN);
+
+if (requireAuth) {
+  console.log("MCP server running with bearer token authentication.");
+} else {
+  console.log("MCP server running in public mode (no authentication).");
 }
 
 app.listen(PORT, "0.0.0.0", () => {

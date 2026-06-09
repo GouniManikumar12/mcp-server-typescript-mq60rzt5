@@ -8,8 +8,6 @@ services:
     healthCheckPath: /health
     autoDeploy: false
     envVars:
-      - key: MCP_API_TOKEN
-        generateValue: true
       - key: NODE_ENV
         value: production
       - key: PORT
